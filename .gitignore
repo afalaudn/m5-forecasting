@@ -1,0 +1,14 @@
+__pycache__/
+.env
+env
+venv
+.DS_Store
+sandbox/
+logs/
+*.log
+data/raw/*.csv
+data/raw/*.zip
+data/processed/*.parquet
+data/processed/*.csv
+kaggle.json
+.kaggle/
