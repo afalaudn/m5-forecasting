@@ -21,10 +21,15 @@ M5_FILES = {
     "sales_eval": "sales_train_evaluation.csv",
 }
 
-# Model parameters
+# Feature parameters
 FORECAST_HORIZON = 28
 LAG_FEATURES = [7, 14, 28]
 ROLLING_WINDOWS = [7, 14, 28]
+
+# Training parameters
+TRAIN_END_DATE = "2016-04-24"
+VALID_DAYS = 28
+TEST_DAYS = 28
 
 # API settings
 API_HOST = os.getenv("API_HOST", "0.0.0.0")
