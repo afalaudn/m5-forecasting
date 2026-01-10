@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, HTTPException
 from app.schemas.predict_schema import PredictRequest, PredictResponse
-from app.services.forecast_service import ForecastService
+from app.services.ForecastService import ForecastService
 
 router = APIRouter(prefix="/api/v1", tags=["Predictions"])
 
