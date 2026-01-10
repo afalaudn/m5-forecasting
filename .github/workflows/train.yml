@@ -1,0 +1,50 @@
+name: Train Model
+
+on:
+  workflow_dispatch: # Manual trigger
+    inputs:
+      sample_size:
+        description: "Number of items to sample (0 for full data)"
+        required: false
+        default: "100"
+      num_rounds:
+        description: "Max boosting rounds"
+        required: false
+        default: "500"
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Download data from DVC
+        run: |
+          echo "TODO: Setup DVC remote and pull data"
+          # dvc pull
+
+      - name: Run preprocessing
+        run: |
+          python app/command/preprocess.py --sample ${{ github.event.inputs.sample_size }}
+
+      - name: Train model
+        run: |
+          python app/command/train.py --num-rounds ${{ github.event.inputs.num_rounds }} --no-mlflow
+
+      - name: Upload model artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: trained-model
+          path: models/lightgbm_model.pkl
+          retention-days: 30
