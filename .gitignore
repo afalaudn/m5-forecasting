@@ -12,3 +12,6 @@ data/processed/*.parquet
 data/processed/*.csv
 kaggle.json
 .kaggle/
+mlruns
+models/*.pkl
+app/models/*.pkl
