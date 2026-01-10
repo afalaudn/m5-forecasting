@@ -2,7 +2,8 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.controllers import predict_router
+from app.controllers.PredictController import router as predict_router
+from app.controllers.MonitoringController import router as monitoring_router
 
 app = FastAPI(
     title="M5 Demand Forecasting API",
@@ -21,6 +22,7 @@ app.add_middleware(
 
 # Include routers
 app.include_router(predict_router)
+app.include_router(monitoring_router)
 
 
 @app.get("/")
@@ -36,7 +38,7 @@ async def root():
 @app.get("/health")
 async def health():
     """Health check endpoint."""
-    from app.services import ForecastService
+    from app.services.ForecastService import ForecastService
     service = ForecastService()
     
     return {
